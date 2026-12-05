@@ -1,3 +1,7 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
     background-color: #f4f4f4;
@@ -92,6 +96,42 @@ section {
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     transition: background-color 0.3s;
+}
+
+main {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+main section {
+    margin-bottom: 0;
+}
+
+/* останній блок (Skills) на всю ширину */
+main section:last-child {
+    grid-column: 1 / -1;
+}
+
+/* клас */
+.card {
+    border: 1px solid #e0e0e0;
+}
+
+/* селектор атрибута */
+a[href^="mailto"] {
+    font-weight: bold;
+}
+
+/* ще псевдокласи: :last-child і :focus */
+ul li:last-child {
+    margin-bottom: 0;
+}
+
+#modal-content input:focus,
+#modal-content textarea:focus {
+    outline: none;
+    border-color: #2980b9;
 }
 
 h2 {
@@ -196,4 +236,18 @@ footer {
 
 #modal-content button:hover {
     background-color: #3d5166;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 10px;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 1.5em;
+    }
 }

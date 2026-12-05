@@ -13,12 +13,14 @@ function Skills() {
   ];
 
   return (
-    <section>
-      <h2>Skills</h2>
-      <ul>
+    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl md:col-span-2">
+      <h2 className="mb-3 border-b-2 border-slate-800 pb-1 text-2xl font-bold text-slate-800">
+        Skills
+      </h2>
+      <ul className="list-disc space-y-1 pl-5">
         {skills.map((skill) => (
           <li key={skill.id}>
-            {skill.label}: {skill.text}
+            <span className="font-semibold">{skill.label}:</span> {skill.text}
           </li>
         ))}
       </ul>
