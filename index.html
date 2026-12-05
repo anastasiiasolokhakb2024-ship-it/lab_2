@@ -4,8 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anastasia's Resume</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+    <button id="themeToggle" onclick="toggleTheme()">🌙 Нічний режим</button>
 
     <header>
         <h1>Soloha Anastasia</h1>
@@ -15,7 +18,7 @@
     <section>
         <h2>Contact Information</h2>
         <ul>
-            <li>Email: <a href="solohaanastasia28@gmail.com">anastasiia.solokha.kb.2024@lpnu.ua</a></li>
+            <li>Email: <a href="mailto:anastasiia.solokha.kb.2024@lpnu.ua">anastasiia.solokha.kb.2024@lpnu.ua</a></li>
             <li>Phone: +380987144386</li>
         </ul>
     </section>
@@ -49,8 +52,78 @@
         </ul>
     </section>
 
-    <footer>
+    <footer id="footer">
     </footer>
+
+    <div id="modal">
+        <div id="modal-content">
+            <span id="modal-close" onclick="closeModal()">&#x2715;</span>
+            <h2>Зворотній зв'язок</h2>
+            <form action="https://formspree.io/f/maqljeob" method="POST">
+                <input type="text" name="name" placeholder="Ім'я" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="tel" name="phone" placeholder="Номер телефону" required>
+                <textarea name="message" placeholder="Ваше повідомлення" rows="4" required></textarea>
+                <button type="submit">Відправити</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        localStorage.setItem("os", navigator.platform);
+        localStorage.setItem("browser", navigator.userAgent);
+
+        let os = localStorage.getItem("os");
+        let browser = localStorage.getItem("browser");
+
+        document.getElementById("footer").innerHTML =
+            "<p><strong>OS:</strong> " + os + "</p>" +
+            "<p><strong>Browser:</strong> " + browser + "</p>";
+
+        fetch("https://jsonplaceholder.typicode.com/posts/21/comments")
+            .then(response => response.json())
+            .then(comments => {
+                comments.forEach(comment => {
+                    let p = document.createElement("p");
+                    p.textContent = comment.name + ": " + comment.body;
+                    document.getElementById("footer").appendChild(p);
+                });
+            });
+
+        setTimeout(function() {
+            document.getElementById("modal").style.display = "flex";
+        }, 60000);
+
+        function closeModal() {
+            document.getElementById("modal").style.display = "none";
+        }
+
+        function setTheme(mode) {
+            var btn = document.getElementById("themeToggle");
+            if (mode === "night") {
+                document.body.classList.add("night");
+                btn.textContent = "☀️ Денний режим";
+            } else {
+                document.body.classList.remove("night");
+                btn.textContent = "🌙 Нічний режим";
+            }
+        }
+
+        function toggleTheme() {
+            if (document.body.classList.contains("night")) {
+                setTheme("day");
+            } else {
+                setTheme("night");
+            }
+        }
+
+        var hour = new Date().getHours();
+        if (hour >= 7 && hour < 21) {
+            setTheme("day");
+        } else {
+            setTheme("night");
+        }
+    </script>
 
 </body>
 </html>
