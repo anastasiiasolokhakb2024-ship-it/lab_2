@@ -108,22 +108,18 @@ main section {
     margin-bottom: 0;
 }
 
-/* останній блок (Skills) на всю ширину */
 main section:last-child {
     grid-column: 1 / -1;
 }
 
-/* клас */
 .card {
     border: 1px solid #e0e0e0;
 }
 
-/* селектор атрибута */
 a[href^="mailto"] {
     font-weight: bold;
 }
 
-/* ще псевдокласи: :last-child і :focus */
 ul li:last-child {
     margin-bottom: 0;
 }

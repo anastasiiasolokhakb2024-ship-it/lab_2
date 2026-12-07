@@ -58,6 +58,9 @@
             <li>Soft Skills: Communication, Teamwork, Problem-solving</li>
         </ul>
     </section>
+    <section class="card" id="reviews">
+        <h2>Reviews</h2>
+    </section> 
 </main>
 
     <footer id="footer">
@@ -72,65 +75,78 @@
                 <input type="email" name="email" placeholder="Email" required>
                 <input type="tel" name="phone" placeholder="Номер телефону" required>
                 <textarea name="message" placeholder="Ваше повідомлення" rows="4" required></textarea>
-                <button type="submit">Відправити</button>
+                <button type="submit">Надіслати</button>
             </form>
         </div>
     </div>
 
     <script>
-        localStorage.setItem("os", navigator.platform);
-        localStorage.setItem("browser", navigator.userAgent);
+localStorage.setItem("os", navigator.platform);
+localStorage.setItem("browser", navigator.userAgent);
+localStorage.setItem("language", navigator.language);
+localStorage.setItem("screen", screen.width + "x" + screen.height);
+localStorage.setItem("cookies", navigator.cookieEnabled);
 
-        let os = localStorage.getItem("os");
-        let browser = localStorage.getItem("browser");
+const footerEl = document.getElementById("footer");
+footerEl.innerHTML = "";
+for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    const p = document.createElement("p");
+    p.textContent = key + ": " + localStorage.getItem(key);
+    footerEl.appendChild(p);
+}
 
-        document.getElementById("footer").innerHTML =
-            "<p><strong>OS:</strong> " + os + "</p>" +
-            "<p><strong>Browser:</strong> " + browser + "</p>";
+const reviews = document.getElementById("reviews");
 
-        fetch("https://jsonplaceholder.typicode.com/posts/21/comments")
-            .then(response => response.json())
-            .then(comments => {
-                comments.forEach(comment => {
-                    let p = document.createElement("p");
-                    p.textContent = comment.name + ": " + comment.body;
-                    document.getElementById("footer").appendChild(p);
-                });
-            });
+fetch("https://jsonplaceholder.typicode.com/posts/21/comments")
+    .then(response => response.json())
+    .then(comments => {
+        comments.forEach(comment => {
+            const p = document.createElement("p");
+            p.textContent = comment.name + ": " + comment.body;
+            reviews.appendChild(p);
+        });
+    })
+    .catch(error => {
+        console.error("Error:", error);
+        const p = document.createElement("p");
+        p.textContent = "Не вдалося завантажити відгуки.";
+        reviews.appendChild(p);
+    });
 
-        setTimeout(function() {
-            document.getElementById("modal").style.display = "flex";
-        }, 60000);
+setTimeout(function() {
+    document.getElementById("modal").style.display = "flex";
+}, 60000);
 
-        function closeModal() {
-            document.getElementById("modal").style.display = "none";
-        }
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
 
-        function setTheme(mode) {
-            var btn = document.getElementById("themeToggle");
-            if (mode === "night") {
-                document.body.classList.add("night");
-                btn.textContent = "☀️ Денний режим";
-            } else {
-                document.body.classList.remove("night");
-                btn.textContent = "🌙 Нічний режим";
-            }
-        }
+function setTheme(mode) {
+    var btn = document.getElementById("themeToggle");
+    if (mode === "night") {
+        document.body.classList.add("night");
+        btn.textContent = "☀️ Денний режим";
+    } else {
+        document.body.classList.remove("night");
+        btn.textContent = "🌙 Нічний режим";
+    }
+}
 
-        function toggleTheme() {
-            if (document.body.classList.contains("night")) {
-                setTheme("day");
-            } else {
-                setTheme("night");
-            }
-        }
+function toggleTheme() {
+    if (document.body.classList.contains("night")) {
+        setTheme("day");
+    } else {
+        setTheme("night");
+    }
+}
 
-        var hour = new Date().getHours();
-        if (hour >= 7 && hour < 21) {
-            setTheme("day");
-        } else {
-            setTheme("night");
-        }
+var hour = new Date().getHours();
+if (hour >= 7 && hour < 21) {
+    setTheme("day");
+} else {
+    setTheme("night");
+}
     </script>
 
 </body>
